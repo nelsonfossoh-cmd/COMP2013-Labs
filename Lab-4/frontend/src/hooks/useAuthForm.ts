@@ -1,4 +1,4 @@
-import { useState, type ChangeEvent } from "react";
+import { useState, type ChangeEvent, type SubmitEvent } from "react";
 import type { AuthMode } from "../types/authTypes";
 import { useNavigate } from "react-router-dom";
 import axios from "axios";
@@ -24,12 +24,12 @@ export default function useAuthform(mode: AuthMode)
         }));
     };
 
-    const handleOnSubmit = async (e: ChangeEvent<HTMLFormElement>) => {
+    const handleOnSubmit = async (e: SubmitEvent<HTMLFormElement>) => {
         e.preventDefault();
         setLoading(true);
         setPostResponse("");
         try {
-            const response = await axios.post(`https://localhost:3000/${mode}`, formData)
+            const response = await axios.post(`http://localhost:3000/${mode}`, formData)
             setPostResponse(response.data.message)
             if (mode === "login") {
                 if (response.data.token) {
@@ -46,7 +46,7 @@ export default function useAuthform(mode: AuthMode)
             }
         } catch (error) {
             if (axios.isAxiosError<{ message: string }>(error)) {
-                setPostResponse(error.response?.data.message ?? "Uanble to connect. Please try again",);
+                setPostResponse(error.response?.data.message ?? "Unable to connect. Please try again",);
             }
             else {
                 setPostResponse("Something went wrong!");

@@ -1,5 +1,5 @@
 import type { JwtPayload } from "jwt-decode";
-import type { ChangeEvent } from "react";
+import type { ChangeEvent, SubmitEvent } from "react";
 
 export interface AuthFormData {
     username: string;
@@ -18,7 +18,7 @@ export interface useAuthFormReturn {
     postResponse: string;
     loading: boolean;
     handleOnChange: (e: ChangeEvent<HTMLInputElement>) => void;
-    handleOnSubmit: (e: ChangeEvent<HTMLFormElement>) => void;
+    handleOnSubmit: (e: SubmitEvent<HTMLFormElement>) => void;
 }
 
 export interface FormComponentProps extends useAuthFormReturn {

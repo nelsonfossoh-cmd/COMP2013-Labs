@@ -25,6 +25,6 @@ export default function FormComponent({
             </button>
         </form>
         <p>{postResponse}</p>
-        <button onClick={() => navigate(`${nextPage}`)}>{nextPage === "login" ? "Go to the login page" : "Create a user on the register page"}</button>
+        <button onClick={() => navigate(`\${nextPage}`)}>{nextPage === "login" ? "Go to the login page" : "Create a user on the register page"}</button>
     </div>
 }

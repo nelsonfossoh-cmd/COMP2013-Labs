@@ -6,13 +6,14 @@ import RegisterPage from './Components/RegisterPage';
 import NotAuthorizedPage from './Components/NotAuthorizedPage';
 import PrivatePage from './Components/PrivatePage';
 import PageNotFound from './Components/PageNotFound';
+import PrivateRoute from './Components/PrivateRoute';
 
 function App() {
   return (
     <>
       <Router>
         <Routes>
-          <Route element={<PrivatePage />}>
+          <Route element={<PrivateRoute />}>
             <Route path="/private" element={<PrivatePage/>} />
           </Route>
           <Route path="/" element={<HomePage />} />

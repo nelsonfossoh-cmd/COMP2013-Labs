@@ -24,7 +24,7 @@ if (!MONGO_URI || !JWT_SECRET)
 }
 
 //Connect to DB and start server
-mongoose.connect(MONGO_URI).then(() => server.listen(port, () => console.log('Connect to DB\nServer is listening on ${port}'))).catch((error) => console.log(error));
+mongoose.connect(MONGO_URI).then(() => server.listen(port, () => console.log(`Connect to DB\nServer is listening on ${port}`))).catch((error) => console.log(error));
 
 //Routes
 //Get Root route will redirect to /users
@@ -56,6 +56,9 @@ server.post("/register", async (request, response) => {
         if (error instanceof mongoose.mongo.MongoServerError && error.code === 11000) {
             return response.status(409).send({ message: "The username already exists" })
         }
+        console.log(error);
+        response.status(500).send(error);
+
     }
 });
 
@@ -77,7 +80,7 @@ server.post("/login", async (request, response) => {
         }
         //User is authenticated , create a unique jwt token to confirm the authenticity of the user
         const jwtToken = jwt.sign({ id: loginUser._id, username }, JWT_SECRET, { expiresIn: "1h" });
-        return response.status(100).send({message: "User is Authentificated", token: jwtToken })
+        return response.status(200).send({message: "User is Authentificated", token: jwtToken })
      } catch (error) {
         console.log(error);
         response.status(500).send(error);
